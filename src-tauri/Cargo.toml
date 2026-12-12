@@ -1,0 +1,20 @@
+[package]
+name = "flow-gtd"
+version = "0.1.0"
+description = "FlowGTD - 极简、本地优先的 GTD 任务与项目管理软件"
+authors = ["FlowGTD"]
+edition = "2021"
+
+[lib]
+name = "flow_gtd_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["devtools"] }
+tauri-plugin-http = "2"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

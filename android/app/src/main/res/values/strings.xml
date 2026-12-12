@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Zeno</string>
+    <string name="title_activity_main">Zeno</string>
+    <string name="package_name">com.flowgtd.app</string>
+    <string name="custom_url_scheme">com.flowgtd.app</string>
+</resources>

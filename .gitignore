@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Web build outputs
+dist/
+dist-ssr/
+*.local
+
+# Release binaries
+release/
+
+# Tauri / Rust build artifacts
+src-tauri/target/
+
+# Android / Gradle build artifacts & local paths
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
