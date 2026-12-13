@@ -2,6 +2,7 @@ import React from 'react';
 import { Bell, Calendar, Check, Clock, Lightbulb, Repeat, Zap } from 'lucide-react';
 import { BUCKET_META, PROJECT_COLORS } from '../constants/gtd';
 import { formatScheduleLabel, REPEAT_LABELS } from '../lib/date';
+import { launchFirework } from '../lib/fireworks';
 import { GtdBucket, ProjectItem, TaskItem } from '../types/gtd';
 
 interface TaskRowProps {
@@ -211,7 +212,16 @@ export const TaskRow: React.FC<TaskRowProps> = ({
       <button
         type="button"
         onPointerDown={(e) => e.stopPropagation()}
-        onClick={() => onToggleComplete(task.id)}
+        onClick={(e) => {
+          if (!task.completed) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            launchFirework(
+              rect.left + rect.width / 2,
+              rect.top + rect.height / 2
+            );
+          }
+          onToggleComplete(task.id);
+        }}
         aria-label={task.completed ? '标记为未完成' : '标记为完成'}
         className="shrink-0 p-1.5 -mr-1.5 rounded-full active:scale-95 transition-transform"
       >
